@@ -70,10 +70,24 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments):
             },
         ],
     )
+    # `wait_for_transcript_to_end_user_turn=False` configures the user
+    # aggregator for realtime services like Gemini Live that emit user
+    # transcripts after the audible end of the turn. With this flag the
+    # aggregator:
+    #
+    # - drops `TranscriptionUserTurnStartStrategy` from the default start
+    #   strategies (so late-arriving realtime transcripts don't trigger
+    #   new turns),
+    # - sets `wait_for_transcript=False` on the default stop strategy
+    #   (so the turn ends without waiting for a transcript), and
+    # - defers the context flush and `on_user_turn_stopped` event until
+    #   the (late) transcript arrives, so the user's words still land in
+    #   the LLM context for audit/history purposes.
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(
             vad_analyzer=SileroVADAnalyzer(),
+            wait_for_transcript_to_end_user_turn=False,
         ),
     )
 
