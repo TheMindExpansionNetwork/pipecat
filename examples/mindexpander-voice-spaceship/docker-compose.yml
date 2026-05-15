@@ -1,0 +1,20 @@
+services:
+  voice-spaceship:
+    build:
+      context: ../..
+      dockerfile: examples/mindexpander-voice-spaceship/Dockerfile
+    image: mindexpander/pipecat-voice-spaceship:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8878:8878"
+    volumes:
+      - voice-spaceship-logs:/tmp
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8878/api/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+volumes:
+  voice-spaceship-logs:

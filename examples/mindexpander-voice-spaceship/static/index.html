@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindExpander Voice Spaceship</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="ship">
+    <section class="hero glass">
+      <div class="eyebrow">PIPECAT × QWEN ASR × MINDEXPANDER 1.7 VOICE</div>
+      <h1>Voice Spaceship Control Deck</h1>
+      <p class="sub">Warm each lane, tune VAD, then open the realtime WebRTC cockpit. Built to deploy as a Docker image on Hostinger VPS.</p>
+      <div class="actions">
+        <button id="warmAll" class="primary">⚡ Warm Everything</button>
+        <button data-warm="asr">Warm Qwen ASR</button>
+        <button data-warm="llm">Warm LLM</button>
+        <button data-warm="tts">Warm My 1.7 Voice</button>
+        <button id="cool">Cool Down</button>
+        <a class="button launch" href="/client/">🎙 Launch Voice Chat</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card glass">
+        <h2>Lane Status</h2>
+        <div id="status" class="status">loading…</div>
+      </div>
+      <div class="card glass">
+        <h2>VAD / FireRed Deck</h2>
+        <p class="muted">FireRed is the requested lane; this build uses Pipecat Silero fallback until a FireRed analyzer adapter is installed.</p>
+        <label>Provider <input id="vadProvider" value="firered-silero-fallback"></label>
+        <label>Confidence <input id="vadConfidence" type="number" min="0" max="1" step="0.01" value="0.72"></label>
+        <label>Start secs <input id="vadStart" type="number" min="0" max="2" step="0.01" value="0.16"></label>
+        <label>Stop secs <input id="vadStop" type="number" min="0" max="3" step="0.01" value="0.40"></label>
+        <label>Min volume <input id="vadMin" type="number" min="0" max="1" step="0.01" value="0.50"></label>
+        <button id="saveVad" class="primary">Save VAD For Next Call</button>
+      </div>
+      <div class="card glass wide">
+        <h2>Live Console</h2>
+        <pre id="console">ready.</pre>
+      </div>
+    </section>
+  </main>
+<script src="/static/app.js"></script>
+</body>
+</html>
